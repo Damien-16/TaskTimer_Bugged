@@ -1,0 +1,53 @@
+=== PREUVE ENV3/ENV4 : VERIFICATION NOMINALE SUR BASE DE TEST ISOLEE (tasktimer_test) ===
+Date: 2026-12-09T08:18:36.042Z
+Base connectee: tasktimer_test
+Etat DB initial (count): 0
+[ENV4 Direct] GET http://127.0.0.1:3000/api/tasks => HTTP 200 | Body: []
+[ENV4 Proxy Vite] GET http://localhost:5173/api/tasks => HTTP 200 | Body: []
+
+=== PREUVE B-01 : ABSENCE DE VALIDATION ET PERSISTANCE D UN TITRE VIDE ===
+validateTaskPayload({}) => true
+validateTaskPayload({title:"", priority:"medium"}) => true
+DB count avant POST: 0
+Requete: POST /api/tasks {"title":"","priority":1}
+Reponse: HTTP 201 | Body: {"title":"","description":"","priority":1,"_id":"6b190edc9d6f2bcb286b9fd5","createdAt":"2026-12-09T08:18:36.230Z","updatedAt":"2026-12-09T08:18:36.230Z","__v":0}
+DB etat apres POST: [{"_id":"6b190edc9d6f2bcb286b9fd5","title":"","description":"","priority":1,"createdAt":"2026-12-09T08:18:36.230Z","updatedAt":"2026-12-09T08:18:36.230Z","__v":0}]
+
+=== PREUVE B-02 : TYPE PRIORITY INCOMPATIBLE (STRING -> HTTP 500) ===
+DB count avant POST: 0
+Requete POST: {"title":"Ma tache","priority":"medium","description":"Test"}
+Reponse POST: HTTP 500 | Body: {"error":"create failed"}
+DB count apres POST: 0
+Requete PUT /api/tasks/6b190edce2cb5e781942122d: {"title":"Modif","priority":"high","description":"Desc"}
+Reponse PUT: HTTP 500 | Body: {"error":"update failed"}
+DB etat apres PUT: {"_id":"6b190edce2cb5e781942122d","title":"Tache initiale","description":"Desc init","priority":1,"createdAt":"2026-12-01T10:00:00.000Z","updatedAt":"2026-12-01T10:00:00.000Z"}
+
+=== PREUVE B-03 : ECRASEMENT createdAt, updatedAt FIGE, description NON VIDEE SUR PUT ===
+DB avant PUT: {"_id":"6b190edce2cb5e781942122e","title":"Avant modif","description":"Description initiale","priority":1,"createdAt":"2026-12-01T10:00:00.000Z","updatedAt":"2026-12-01T10:00:00.000Z"}
+Requete PUT /api/tasks/6b190edce2cb5e781942122e: {"title":"Apres modif","priority":2}
+Reponse PUT: HTTP 200 | Body: {"_id":"6b190edce2cb5e781942122e","title":"Apres modif","description":"Description initiale","priority":2,"createdAt":"2026-12-09T08:18:36.282Z","updatedAt":"2026-12-01T10:00:00.000Z"}
+DB apres PUT: {"_id":"6b190edce2cb5e781942122e","title":"Apres modif","description":"Description initiale","priority":2,"createdAt":"2026-12-09T08:18:36.282Z","updatedAt":"2026-12-01T10:00:00.000Z"}
+
+=== PREUVE B-04a : JSON MAL FORME RENVOIE HTTP 200 AU LIEU DE 400 ===
+DB count avant: 0
+Requete POST (JSON casse): {"title":"bad"
+Reponse: HTTP 200 | Body: {"error":"Something went wrong"}
+DB count apres: 0
+
+=== PREUVE B-04c : OBJECTID VALIDE INEXISTANT SUR PUT/DELETE (200 null / 204 AU LIEU DE 404) ===
+DB count avant: 0
+Requete PUT /api/tasks/507f191e810c197299999999: {"title":"Inconnue","priority":1}
+Reponse PUT: HTTP 200 | Body: null
+Requete DELETE /api/tasks/507f191e810c197299999999
+Reponse DELETE: HTTP 204 | Body: ""
+DB count apres: 0
+
+=== PREUVE B-06 (PARTIE API) : PUT AVEC INDEX 0 AU LIEU DE OBJECTID ===
+Requete PUT /api/tasks/0: {"title":"Edit","priority":"medium","description":""}
+Reponse: HTTP 400 | Body: {"error":"invalid task id"}
+
+=== PREUVE B-04b : ERREUR INTERNE DB MASQUEE (GET -> 200, DELETE -> 204 AU LIEU DE 500) ===
+Requete (MongoDB sans auth): GET /api/tasks
+Reponse GET: HTTP 200 | Body: {"error":"Something went wrong"}
+Requete (MongoDB sans auth): DELETE /api/tasks/507f191e810c197299999999
+Reponse DELETE: HTTP 204 | Body: ""

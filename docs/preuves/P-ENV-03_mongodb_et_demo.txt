@@ -1,0 +1,32 @@
+=== PREUVE P-ENV-03 : VERIFICATION MONGODB DOCKER, AUTHENTIFICATION ET LECTURE NOMINALE ===
+Date : 09.12.2026
+Mode de lancement MongoDB : Docker Desktop (conteneur `mongo`, image `mongo:8.0.6`, port publié `0.0.0.0:27017->27017/tcp`)
+Authentification : activée sur le conteneur (`MONGO_INITDB_ROOT_USERNAME` / `MONGO_INITDB_ROOT_PASSWORD`, base `authSource=admin` — secrets masqués)
+
+--- 1. Vérification du conteneur Docker ---
+$ docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+NAMES     IMAGE         STATUS          PORTS
+mongo     mongo:8.0.6   Up ...          0.0.0.0:27017->27017/tcp
+
+--- 2. Contrôle direct MongoDB (mongosh 2.5.0) ---
+$ docker exec mongo mongosh "mongodb://<MONGO_USER>:<MONGO_PASSWORD>@127.0.0.1:27017/tasktimer_test?authSource=admin" --quiet --eval "print('ping:', JSON.stringify(db.runCommand({ ping: 1 }))); print('tasks_test_count:', db.tasks.countDocuments());"
+ping: {"ok":1}
+tasks_test_count: 0
+
+--- 3. Chargement de la configuration démonstration (backend/.env -> base tasktimer) ---
+Fichier chargé : backend/.env (MONGODB_URI=mongodb://<MONGO_USER>:<MONGO_PASSWORD>@127.0.0.1:27017/tasktimer?authSource=admin, PORT=3000)
+[MongoDB] connected
+[DEMO CHECK] DB: tasktimer
+GET /api/tasks 200 10.300 ms - 2
+[DEMO CHECK] GET /api/tasks => HTTP 200 BODY: []
+
+--- 4. Chargement de la configuration test isolée (backend/.env.test -> base tasktimer_test) ---
+Commande d'activation : node --env-file=.env.test src/index.js (dans backend/)
+Fichier chargé : backend/.env.test (MONGODB_URI=mongodb://<MONGO_USER>:<MONGO_PASSWORD>@127.0.0.1:27017/tasktimer_test?authSource=admin, PORT=3000)
+[MongoDB] connected
+[TEST CHECK] DB: tasktimer_test
+[TEST CHECK] countDocuments: 0
+
+--- 5. Comparaison appel direct API (:3000) vs proxy Vite (:5173) sur tasktimer_test ---
+[ENV4 Direct]     GET http://127.0.0.1:3000/api/tasks  => HTTP 200 | Body: []
+[ENV4 Proxy Vite] GET http://localhost:5173/api/tasks  => HTTP 200 | Body: []
