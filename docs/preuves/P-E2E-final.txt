@@ -1,0 +1,10 @@
+MONGO READY: { ok: 1 }
+
+Running 3 tests using 1 worker
+
+  ok 1 [chromium] › e2e\tasks.e2e.spec.js:25:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-10 — Parcours CRUD complet et persistance après rechargement (1.1s)
+  ok 2 [chromium] › e2e\tasks.e2e.spec.js:55:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-11 — Parcours erreur (titre vide et erreur 500) conserve la saisie et la liste (649ms)
+  ok 3 [chromium] › e2e\tasks.e2e.spec.js:85:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-12 — Conformité à la charte UI (Annexe A, CR-3, CR-6) (678ms)
+
+  3 passed (6.8s)
+EXIT_CODE=0

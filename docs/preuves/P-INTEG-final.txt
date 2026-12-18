@@ -1,0 +1,19 @@
+"; npm.cmd run test:integration 2>&1 | Tee-O ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr...r GET et DELETE:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[ERROR] DB down
+GET /api/tasks 500 0.612 ms - 37
+DELETE /api/tasks/6b25480e4ff41d3a39fe0a5d 500 0.310 ms - 37
+stderr | tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-08 — Erreur 
+interne simulée retourne 500 sur GET et DELETE
+[ERROR] DB down
+PUT /api/tasks/0 400 0.134 ms - 42
+DELETE /api/tasks/abc 400 0.093 ms - 42
+ ✓ tests/integration/tasks.api.test.js (7 tests) 146ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:49:50
+   Duration  725ms (setup 37%, import 28%, tests 25%, transform 9%, worker 1%)

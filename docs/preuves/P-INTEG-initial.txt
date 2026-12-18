@@ -1,0 +1,138 @@
+Command exited with code 0.
+
+Command output:
+MONGO READY: { ok: 1 }
+
+> tasktimer-backend@0.1.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v5.1.2 C:/Users/pv77ngi/Desktop/TaskTimer_Bugged/backend
+
+POST /api/tasks 500 10.217 ms - 25
+POST /api/tasks 500 1.026 ms - 25
+PUT /api/tasks/6b2526caedf5a98732acb3e5 500 3.869 ms - 25
+DELETE /api/tasks/6b2526caedf5a98732acb3e6 204 2.832 ms - -
+PUT /api/tasks/6b2526caedf5a98732acb3e8 500 0.562 ms - 25
+npm.cmd : stderr | tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-07 
+— JSON mal formé retourne 400 sans modifier la base
+Au caractère Ligne:1 : 525
++ ... \TaskTimer_Bugged\backend"; npm.cmd run test:integration 2>&1 | Tee-O ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr...odifier la base:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[BUG-ERROR] Expected ',' or '}' after property value in JSON at position 14 (line 1 column 15)
+stderr | tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-08 — Erreur 
+interne simulée retourne 500 sur GET et DELETE
+[BUG-ERROR] DB down
+GET /api/tasks 200 0.560 ms - 32
+PUT /api/tasks/0 400 0.163 ms - 27
+DELETE /api/tasks/abc 400 0.115 ms - 27
+ ❯ tests/integration/tasks.api.test.js (7 tests | 6 failed) 306ms
+   ❯ Tests d’intégration API — /api/tasks (TC-03 à TC-09) (7)
+     × TC-03 — POST valide crée la tâche (201) et GET la retourne (200) 206ms
+     × TC-04 — POST avec titre vide retourne 400 et ne modifie pas la base 7ms
+     × TC-05 — PUT garde createdAt, met à jour updatedAt et vide description si absente 19ms
+     × TC-06 — DELETE supprime une tâche (204) et ID inconnu retourne 404 sur PUT/DELETE 15ms
+     × TC-07 — JSON mal formé retourne 400 sans modifier la base 6ms
+     × TC-08 — Erreur interne simulée retourne 500 sur GET et DELETE 5ms
+     ✓ TC-09 — IDs mal formés retournent 400 sur PUT et DELETE 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-03 — POST 
+valide crée la tâche (201) et GET la retourne (200)
+AssertionError: expected 500 to be 201 // Object.is equality
+- Expected
++ Received
+- 201
++ 500
+ ❯ tests/integration/tasks.api.test.js:33:28
+     31|       .send({ title: 'Tâche A', priority: 'medium', description: 'Test…
+     32|
+     33|     expect(resPost.status).toBe(201);
+       |                            ^
+     34|     expect(resPost.body).toMatchObject({
+     35|       title: 'Tâche A',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-04 — POST avec 
+titre vide retourne 400 et ne modifie pas la base
+AssertionError: expected 500 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 500
+ ❯ tests/integration/tasks.api.test.js:52:24
+     50|       .send({ title: '', priority: 'medium' });
+     51|
+     52|     expect(res.status).toBe(400);
+       |                        ^
+     53|     expect(typeof res.body.error).toBe('string');
+     54|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-05 — PUT garde 
+createdAt, met à jour updatedAt et vide description si absente
+AssertionError: expected 500 to be 200 // Object.is equality
+- Expected
++ Received
+- 200
++ 500
+ ❯ tests/integration/tasks.api.test.js:73:24
+     71|       .send({ title: 'Tâche A2', priority: 'high' });
+     72|
+     73|     expect(res.status).toBe(200);
+       |                        ^
+     74|     expect(res.body.title).toBe('Tâche A2');
+     75|     expect(res.body.priority).toBe('high');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-06 — DELETE 
+supprime une tâche (204) et ID inconnu retourne 404 sur PUT/DELETE
+AssertionError: expected 500 to be 404 // Object.is equality
+- Expected
++ Received
+- 404
++ 500
+ ❯ tests/integration/tasks.api.test.js:101:30
+     99|       .put(`/api/tasks/${unknownId}`)
+    100|       .send({ title: 'Inconnue', priority: 'low' });
+    101|     expect(resPut404.status).toBe(404);
+       |                              ^
+    102|     expect(typeof resPut404.body.error).toBe('string');
+    103|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-07 — JSON mal 
+formé retourne 400 sans modifier la base
+AssertionError: expected 200 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 200
+ ❯ tests/integration/tasks.api.test.js:115:24
+    113|       .send('{"title":"bad"');
+    114|
+    115|     expect(res.status).toBe(400);
+       |                        ^
+    116|     expect(typeof res.body.error).toBe('string');
+    117|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-08 — Erreur 
+interne simulée retourne 500 sur GET et DELETE
+AssertionError: expected 200 to be 500 // Object.is equality
+- Expected
++ Received
+- 500
++ 200
+ ❯ tests/integration/tasks.api.test.js:123:27
+    121|     vi.spyOn(taskService, 'listTasks').mockRejectedValueOnce(new Error…
+    122|     const resGet = await request(app).get('/api/tasks');
+    123|     expect(resGet.status).toBe(500);
+       |                           ^
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  13:27:53
+   Duration  763ms (tests 47%, setup 31%, import 17%, transform 4%)
+
+    124|     expect(typeof resGet.body.error).toBe('string');
+    125|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+EXIT_CODE=1

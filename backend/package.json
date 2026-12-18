@@ -5,7 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "node src/index.js",
-    "start": "node src/index.js"
+    "dev:test": "node --env-file=.env.test src/index.js",
+    "start": "node src/index.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "test:coverage": "vitest run --coverage tests/unit tests/integration tests/security",
+    "test:perf": "node --env-file=.env.test tests/perf/get-tasks.perf.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -13,5 +20,11 @@
     "express": "^4.19.2",
     "mongoose": "^8.6.0",
     "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "autocannon": "^9.0.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
   }
 }

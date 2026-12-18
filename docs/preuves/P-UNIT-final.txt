@@ -1,0 +1,12 @@
+> tasktimer-backend@0.1.0 test:unit
+> vitest run tests/unit
+
+
+ RUN  v5.1.2 C:/Users/pv77ngi/Desktop/TaskTimer_Bugged/backend
+
+ ✓ tests/unit/validation.test.js (24 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  15:49:48
+   Duration  427ms (setup 79%, transform 11%, import 7%, tests 2%, worker 1%)

@@ -1,0 +1,16 @@
+> tasktimer-backend@0.1.0 test:security
+> vitest run tests/security
+
+
+ RUN  v5.1.2 C:/Users/pv77ngi/Desktop/TaskTimer_Bugged/backend
+
+POST /api/tasks 400 1.320 ms - 62
+PUT /api/tasks/6b2548101aaf438586ae3820 400 0.671 ms - 62
+POST /api/tasks 201 9.001 ms - 177
+PUT /api/tasks/6b2548101aaf438586ae3821 200 7.951 ms - 190
+ ✓ tests/security/tasks.security.test.js (4 tests) 136ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:49:51
+   Duration  596ms (setup 42%, tests 29%, import 24%, transform 5%, worker 1%)

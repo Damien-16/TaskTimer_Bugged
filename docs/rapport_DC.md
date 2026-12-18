@@ -66,7 +66,7 @@
    npm run dev
    ```
 
-### 2.3 Variables d’environnement et base de test (sans secrets)
+### 2.3 Variables d’environnement et base de test
 
 Le conteneur Docker `mongo` demande une authentification (`authSource=admin`). Les identifiants sont masqués (`<USER>`, `<PASSWORD>`).
 
@@ -112,9 +112,9 @@ Le conteneur Docker `mongo` demande une authentification (`authSource=admin`). L
 - **Frontend (`frontend/src/`) :** `App.vue` (formulaire, liste, édition, suppression, `#errors`), `vite.config.js` (proxy `/api` → `:3000`), `index.html`.
 - **Exploration réalisée (09.12.2026 sur `tasktimer_test`) :** tests HTTP réels + vérifications MongoDB (`P-API-01`), puis parcours complet dans Chromium (création vide/remplie, édition, suppression, rechargements et charte UI — `P-UI-01` et captures `P-B05-*` à `P-B07-*`).
 
-#### Écarts observés face à la charte UI (Annexe A / CR-3 / CR-6)
+#### Écarts observés face à la charte UI
 
-| Élément | Attendu (Annexe A) | Observé dans le navigateur (`P-ENV-04`, `P-B05-02`) |
+| Élément | Attendu  | Observé dans le navigateur (`P-ENV-04`, `P-B05-02`) |
 | :--- | :--- | :--- |
 | Bouton principal | `+ Ajouter une tâche`, `#007BFF` (survol `#0056b3`) | `Create`, fond vert `#2ecc71`, pas de survol `#0056b3` |
 | Bouton liste | Libellé français (`Afficher les tâches`), bleu | `Create task` (trompeur, appelle `loadTasks`), vert `#2ecc71` |
@@ -256,19 +256,19 @@ Base isolée `tasktimer_test` réinitialisée avant chaque test d’intégration
 
 | ID / Exigence / Anomalie | Niveau / Priorité | Préconditions & données | Étapes | Résultat attendu | Statut |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** / CR-2 / B-01 | Unitaire / Haute | Isolé ; `{"title":"Tâche 1","priority":"medium","description":"Desc"}` | Appeler `validateTaskPayload` | Valide, `ok: true` | À exécuter |
-| **TC-02** / CR-2 / B-01 | Unitaire / Haute | Isolé ; `title: ""`, `"   "`, `priority: "urgent"` ou `1` | Appeler `validateTaskPayload` sur chaque cas | Invalide, `ok: false` + message d’erreur | À exécuter |
-| **TC-03** / CR-1 / B-02 | Intégration API / Haute | DB vide ; `{"title":"Tâche A","priority":"medium","description":"Test"}` | `POST /api/tasks` puis `GET /api/tasks` | `POST` `201` + tâche en DB ; `GET` `200` avec 1 tâche | À exécuter |
-| **TC-04** / CR-2 / B-01 | Intégration API / Haute | DB vide ; `{"title":"","priority":"medium"}` | Envoyer `POST /api/tasks`, lire DB | `400` + `{ error }` ; `0` tâche en DB | À exécuter |
-| **TC-05** / CR-5 / B-03 | Intégration API / Moyenne | 1 tâche avec `description: "Init"` ; `{"title":"Tâche A2","priority":"high"}` | Envoyer `PUT /api/tasks/:id` sans `description`, lire DB | `200`, `createdAt` inchangé, `updatedAt` mis à jour, `description: ""` | À exécuter |
-| **TC-06** / CR-1 / B-04c | Intégration API / Haute | 1 tâche existante + ID inexistant `507f191e810c197299999999` | `DELETE` sur existante, puis `PUT` et `DELETE` sur ID inconnu | `204` sans corps, DB à `0`, puis `404` + `{ error }` | À exécuter |
-| **TC-07** / Contrat API / B-04a | Intégration API / Haute | DB vide ; JSON cassé `{"title":"bad"` | Envoyer `POST /api/tasks` | `400` + `{ error }` ; `0` tâche en DB | À exécuter |
-| **TC-08** / Contrat API / B-04b | Intégration API / Haute | Erreur DB simulée | Appeler `GET /api/tasks` et `DELETE /api/tasks/:id` | `500` + `{ error }` sur les deux ; DB inchangée | À exécuter |
-| **TC-09** / Contrat API / B-06 | Intégration API / Haute | DB vide ; IDs invalides `"0"` et `"abc"` | Envoyer `PUT /api/tasks/0` et `DELETE /api/tasks/abc` | `400` + `{ error }` ; DB inchangée | À exécuter |
-| **TC-10** / CR-1, CR-3 / B-05..07 | E2E / Haute | UI `:5173`, DB vide ; `"Tâche E2E"`, `Moyenne` | Créer, recharger, modifier, recharger, supprimer, recharger | Tout persiste après rechargement ; priorité affichée `Moyenne` | À exécuter |
-| **TC-11** / CR-2, CR-4 / B-05 | E2E / Haute | UI `:5173`, DB vide ; titre vide puis `500` simulée | Soumettre vide, puis valide avec API en `500` | `Erreur : [msg]` visible sous l’action, liste intacte, saisie gardée | À exécuter |
-| **TC-12** / CR-3, CR-6 / B-08 | E2E / Moyenne | UI `:5173` avec 1 tâche et 1 erreur | Vérifier bouton, libellés, police et `#errors` | `+ Ajouter une tâche` `#007BFF`/`#0056b3`, Arial/Roboto `14px`, français, `#c1121f`/`#ffeef0` | À exécuter |
-| **TC-13** / Sécurité / B-01, B-03 | Sécurité API / Haute | DB vide ; `{"title":{"$ne":""},"priority":"high"}` et `createdAt` forcé | Envoyer en `POST` et `PUT`, lire DB | Rejet `400` + `{ error }`, dates serveur protégées, `0` modif DB | À exécuter |
+| **TC-01** / CR-2 / B-01 | Unitaire / Haute | Isolé ; `{"title":"Tâche 1","priority":"medium","description":"Desc"}` | Appeler `validateTaskPayload` | Valide, `ok: true` | Échec |
+| **TC-02** / CR-2 / B-01 | Unitaire / Haute | Isolé ; `title: ""`, `"   "`, `priority: "urgent"` ou `1` | Appeler `validateTaskPayload` sur chaque cas | Invalide, `ok: false` + message d’erreur | Échec |
+| **TC-03** / CR-1 / B-02 | Intégration API / Haute | DB vide ; `{"title":"Tâche A","priority":"medium","description":"Test"}` | `POST /api/tasks` puis `GET /api/tasks` | `POST` `201` + tâche en DB ; `GET` `200` avec 1 tâche | Échec |
+| **TC-04** / CR-2 / B-01 | Intégration API / Haute | DB vide ; `{"title":"","priority":"medium"}` | Envoyer `POST /api/tasks`, lire DB | `400` + `{ error }` ; `0` tâche en DB | Échec |
+| **TC-05** / CR-5 / B-03 | Intégration API / Moyenne | 1 tâche avec `description: "Init"` ; `{"title":"Tâche A2","priority":"high"}` | Envoyer `PUT /api/tasks/:id` sans `description`, lire DB | `200`, `createdAt` inchangé, `updatedAt` mis à jour, `description: ""` | Échec |
+| **TC-06** / CR-1 / B-04c | Intégration API / Haute | 1 tâche existante + ID inexistant `507f191e810c197299999999` | `DELETE` sur existante, puis `PUT` et `DELETE` sur ID inconnu | `204` sans corps, DB à `0`, puis `404` + `{ error }` | Échec |
+| **TC-07** / Contrat API / B-04a | Intégration API / Haute | DB vide ; JSON cassé `{"title":"bad"` | Envoyer `POST /api/tasks` | `400` + `{ error }` ; `0` tâche en DB | Échec |
+| **TC-08** / Contrat API / B-04b | Intégration API / Haute | Erreur DB simulée | Appeler `GET /api/tasks` et `DELETE /api/tasks/:id` | `500` + `{ error }` sur les deux ; DB inchangée | Échec |
+| **TC-09** / Contrat API / B-06 | Intégration API / Haute | DB vide ; IDs invalides `"0"` et `"abc"` | Envoyer `PUT /api/tasks/0` et `DELETE /api/tasks/abc` | `400` + `{ error }` ; DB inchangée | Réussi |
+| **TC-10** / CR-1, CR-3 / B-05..07 | E2E / Haute | UI `:5173`, DB vide ; `"Tâche E2E"`, `Moyenne` | Créer, recharger, modifier, recharger, supprimer, recharger | Tout persiste après rechargement ; priorité affichée `Moyenne` | Échec |
+| **TC-11** / CR-2, CR-4 / B-05 | E2E / Haute | UI `:5173`, DB vide ; titre vide puis `500` simulée | Soumettre vide, puis valide avec API en `500` | `Erreur : [msg]` visible sous l’action, liste intacte, saisie gardée | Échec |
+| **TC-12** / CR-3, CR-6 / B-08 | E2E / Moyenne | UI `:5173` avec 1 tâche et 1 erreur | Vérifier bouton, libellés, police et `#errors` | `+ Ajouter une tâche` `#007BFF`/`#0056b3`, Arial/Roboto `14px`, français, `#c1121f`/`#ffeef0` | Échec |
+| **TC-13** / Sécurité / B-01, B-03 | Sécurité API / Haute | DB vide ; `{"title":{"$ne":""},"priority":"high"}` et `createdAt` forcé | Envoyer en `POST` et `PUT`, lire DB | Rejet `400` + `{ error }`, dates serveur protégées, `0` modif DB | Échec |
 | **TC-14** / Perf / R-08 | Performance / Basse | 100 tâches dans `tasktimer_test` | Autocannon : 200 req `GET /api/tasks`, concurrence 10 | `0 %` d’erreur, `p50 < 50 ms`, `p95 < 150 ms` | À exécuter |
 
 ---
@@ -276,28 +276,63 @@ Base isolée `tasktimer_test` réinitialisée avant chaque test d’intégration
 ## 6. Implémentation et exécution des tests
 
 ### 6.1 Architecture et fichiers des tests
-*Non réalisé à ce stade.*
+
+```text
+backend/
+├── vitest.config.js                      # Config Vitest (loadEnv, séquentiel, couverture V8)
+└── tests/
+    ├── setup/
+    │   ├── loadEnv.js                    # Charge backend/.env.test avant import Express/Mongoose
+    │   └── testDb.js                     # Connexion isolée, garde-fou *_test, reset & fixtures
+    ├── unit/validation.test.js           # 24 tests unitaires (TC-01, TC-02)
+    ├── integration/tasks.api.test.js     # 7 tests intégration API (TC-03 à TC-09)
+    └── security/tasks.security.test.js   # 4 tests sécurité API (TC-13)
+frontend/
+├── playwright.config.js                  # Config Playwright (Chromium, lance API test + Vite)
+└── e2e/tasks.e2e.spec.js                 # 3 tests E2E & charte UI (TC-10 à TC-12)
+```
+
+*(Le script de performance `backend/tests/perf/get-tasks.perf.js` reste à implémenter.)*
 
 ### 6.2 Commandes, configuration et préparation des données
-*Non réalisé à ce stade.*
+
+- **Prérequis :** conteneur Docker `mongo` actif (`127.0.0.1:27017`) pour les tests d’intégration, sécurité et E2E.
+- **Isolation :** `testDb.js` force `backend/.env.test` (`tasktimer_test`) et bloque toute opération si la base ne finit pas par `_test`. `beforeEach` vide `tasks` avant chaque test.
+- **Commandes :**
+  - `backend/` : `npm run test:unit`, `npm run test:integration`, `npm run test:security`, `npm test` *(ou `npm.cmd` sous PowerShell)*
+  - `frontend/` : `npm run test:e2e` *(ou `npm.cmd run test:e2e`)*
 
 ### 6.3 Tests unitaires
-*Non réalisé à ce stade.*
+- **Fichier :** `backend/tests/unit/validation.test.js` (`24` tests, isolés sans DB ni réseau).
+- **Résultat sur `TaskTimer_Bugged` (16.12.2026) :** **`0 / 24` réussis, `24` échecs** (`459 ms`).
+- **Cause :** `validateTaskPayload()` retourne toujours `true` au lieu d’un objet `{ ok: true }` ou `{ ok: false, error }` (`B-01`).
 
 ### 6.4 Tests d’intégration API
-*Non réalisé à ce stade.*
+- **Fichier :** `backend/tests/integration/tasks.api.test.js` (`7` tests avec Supertest sur `tasktimer_test`).
+- **Résultat sur `TaskTimer_Bugged` (18.12.2026) :** **`1 / 7` réussi (`TC-09`), `6` échecs** (`763 ms`).
+- **Détail :** `TC-09` (`400` sur IDs invalides) passe ; `TC-03` à `TC-06` échouent en `500` (`B-02`/`B-01`/`B-03`/`B-04c`) ; `TC-07` et `TC-08` renvoient `200` au lieu de `400`/`500` (`B-04a`/`B-04b`).
 
 ### 6.5 Tests E2E
-*Non réalisé à ce stade.*
+- **Fichier :** `frontend/e2e/tasks.e2e.spec.js` (`3` parcours sur Chromium contre l’API `tasktimer_test`).
+- **Résultat sur `TaskTimer_Bugged` (18.12.2026) :** **`0 / 3` réussis, `3` échecs**.
+- **Cause :** les 3 scénarios échouent sur le bouton principal `+ Ajouter une tâche` introuvable (libellé actuel `Create`, prouvant `B-08` / `B-05`).
 
 ### 6.6 Performance
-*Non réalisé à ce stade.*
+*Non réalisé à ce stade (`Autocannon` installé, script perf à écrire).*
 
 ### 6.7 Sécurité
-*Non réalisé à ce stade.*
+- **Fichier :** `backend/tests/security/tasks.security.test.js` (`4` tests sur `tasktimer_test`).
+- **Résultat sur `TaskTimer_Bugged` (18.12.2026) :** **`0 / 4` réussis, `4` échecs** (`579 ms`).
+- **Analyse :** les injections NoSQL (`$ne`, `$gt`) et les dates falsifiées provoquent `500` (`B-01`/`B-02`) au lieu d’un rejet contrôlé `400` ; le JSON mal formé renvoie `200` au lieu de `400` (`B-04a`).
 
 ### 6.8 Preuves
-*Non réalisé à ce stade.*
+
+| ID | Fichier | Commande & date | Résultat sur version initiale |
+| :--- | :--- | :--- | :--- |
+| **P-UNIT-01** | `docs/preuves/P-UNIT-initial.txt` | `npm.cmd run test:unit` | `24 failed / 24` |
+| **P-INTEG-01** | `docs/preuves/P-INTEG-initial.txt` | `npm.cmd run test:integration` | `1 passed, 6 failed / 7` |
+| **P-SEC-01** | `docs/preuves/P-SEC-initial.txt` | `npm.cmd run test:security` | `4 failed / 4` |
+| **P-E2E-01** | `docs/preuves/P-E2E-initial.txt` | `npm.cmd run test:e2e` | `3 failed / 3` |
 
 ---
 

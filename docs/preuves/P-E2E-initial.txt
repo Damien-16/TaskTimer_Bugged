@@ -1,0 +1,115 @@
+MONGO READY: { ok: 1 }
+
+Running 3 tests using 1 worker
+
+  x  1 [chromium] › e2e\tasks.e2e.spec.js:25:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-10 — Parcours CRUD complet et persistance après rechargement (10.2s)
+  x  2 [chromium] › e2e\tasks.e2e.spec.js:55:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-11 — Parcours erreur (titre vide et erreur 500) conserve la saisie et la liste (10.1s)
+  x  3 [chromium] › e2e\tasks.e2e.spec.js:85:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-12 — Conformité à la charte UI (Annexe A, CR-3, CR-6) (5.6s)
+
+
+  1) [chromium] › e2e\tasks.e2e.spec.js:25:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-10 — Parcours CRUD complet et persistance après rechargement 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '+ Ajouter une tâche' })
+
+
+      29 |     await page.locator('section.card select').selectOption('medium');
+      30 |     await page.getByPlaceholder('Description…').fill('Test E2E');
+    > 31 |     await page.getByRole('button', { name: '+ Ajouter une tâche' }).click();
+         |                                                                     ^
+      32 |
+      33 |     const list = page.locator('section.list');
+      34 |     await expect(list).toContainText('Tâche E2E');
+        at C:\Users\pv77ngi\Desktop\TaskTimer_Bugged\frontend\e2e\tasks.e2e.spec.js:31:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\tasks.e2e-Tests-E2E-Charte-357b6-sistance-après-rechargement-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\tasks.e2e-Tests-E2E-Charte-357b6-sistance-après-rechargement-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\tasks.e2e-Tests-E2E-Charte-357b6-sistance-après-rechargement-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\tasks.e2e-Tests-E2E-Charte-357b6-sistance-après-rechargement-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\tasks.e2e.spec.js:55:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-11 — Parcours erreur (titre vide et erreur 500) conserve la saisie et la liste 
+
+    Test timeout of 10000ms exceeded.
+
+    Error: locator.click: Test timeout of 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '+ Ajouter une tâche' })
+
+
+      58 |     await page.goto('/');
+      59 |
+    > 60 |     await page.getByRole('button', { name: '+ Ajouter une tâche' }).click();
+         |                                                                     ^
+      61 |     await expect(page.locator('#errors')).toBeVisible();
+      62 |     await expect(page.locator('#errors')).toContainText('Erreur :');
+      63 |     await expect(page.locator('section.list li')).toHaveCount(0);
+        at C:\Users\pv77ngi\Desktop\TaskTimer_Bugged\frontend\e2e\tasks.e2e.spec.js:60:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\tasks.e2e-Tests-E2E-Charte-77a0f-serve-la-saisie-et-la-liste-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\tasks.e2e-Tests-E2E-Charte-77a0f-serve-la-saisie-et-la-liste-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\tasks.e2e-Tests-E2E-Charte-77a0f-serve-la-saisie-et-la-liste-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\tasks.e2e-Tests-E2E-Charte-77a0f-serve-la-saisie-et-la-liste-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\tasks.e2e.spec.js:85:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-12 — Conformité à la charte UI (Annexe A, CR-3, CR-6) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: '+ Ajouter une tâche' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: '+ Ajouter une tâche' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: '+ Ajouter une tâche' })
+
+
+      87 |
+      88 |     const addBtn = page.getByRole('button', { name: '+ Ajouter une tâche' });
+    > 89 |     await expect(addBtn).toBeVisible();
+         |                          ^
+      90 |
+      91 |     const btnBg = await addBtn.evaluate((el) => getComputedStyle(el).backgroundColor);
+      92 |     expect(btnBg).toBe('rgb(0, 123, 255)');
+        at C:\Users\pv77ngi\Desktop\TaskTimer_Bugged\frontend\e2e\tasks.e2e.spec.js:89:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\tasks.e2e-Tests-E2E-Charte-faa7c-arte-UI-Annexe-A-CR-3-CR-6--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\tasks.e2e-Tests-E2E-Charte-faa7c-arte-UI-Annexe-A-CR-3-CR-6--chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\tasks.e2e-Tests-E2E-Charte-faa7c-arte-UI-Annexe-A-CR-3-CR-6--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\tasks.e2e-Tests-E2E-Charte-faa7c-arte-UI-Annexe-A-CR-3-CR-6--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › e2e\tasks.e2e.spec.js:25:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-10 — Parcours CRUD complet et persistance après rechargement 
+    [chromium] › e2e\tasks.e2e.spec.js:55:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-11 — Parcours erreur (titre vide et erreur 500) conserve la saisie et la liste 
+    [chromium] › e2e\tasks.e2e.spec.js:85:3 › Tests E2E & Charte UI — TaskTimer (TC-10 à TC-12) › TC-12 — Conformité à la charte UI (Annexe A, CR-3, CR-6) 
+EXIT_CODE=1

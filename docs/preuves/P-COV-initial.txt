@@ -1,0 +1,401 @@
+> tasktimer-backend@0.1.0 test:coverage
+> vitest run --coverage tests/unit tests/integration tests/security
+
+
+ RUN  v5.1.2 C:/Users/pv77ngi/Desktop/TaskTimer_Bugged/backend
+      Coverage enabled with v8
+
+POST /api/tasks 500 12.088 ms - 25
+POST /api/tasks 500 0.964 ms - 25
+PUT /api/tasks/6b2547cc42268651a6b144ae 500 5.525 ms - 25
+DELETE /api/tasks/6b2547cc42268651a6b144af 204 4.488 ms - -
+PUT /api/tasks/6b2547cc42268651a6b144b1 500 0.714 ms - 25
+npm.cmd : stderr | tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-07 
+— JSON mal formé retourne 400 sans modifier la base
+Au caractère Ligne:1 : 691
++ ... ut "=== COVERAGE INITIAL ==="; npm.cmd run test:coverage 2>&1 | Tee-O ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr...odifier la base:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[BUG-ERROR] Expected ',' or '}' after property value in JSON at position 14 (line 1 column 15)
+stderr | tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-08 — Erreur 
+interne simulée retourne 500 sur GET et DELETE
+[BUG-ERROR] DB down
+GET /api/tasks 200 0.824 ms - 32
+PUT /api/tasks/0 400 0.160 ms - 27
+DELETE /api/tasks/abc 400 0.152 ms - 27
+ ❯ tests/integration/tasks.api.test.js (7 tests | 6 failed) 165ms
+   ❯ Tests d’intégration API — /api/tasks (TC-03 à TC-09) (7)
+     × TC-03 — POST valide crée la tâche (201) et GET la retourne (200) 46ms
+     × TC-04 — POST avec titre vide retourne 400 et ne modifie pas la base 7ms
+     × TC-05 — PUT garde createdAt, met à jour updatedAt et vide description si absente 15ms
+     × TC-06 — DELETE supprime une tâche (204) et ID inconnu retourne 404 sur PUT/DELETE 22ms
+     × TC-07 — JSON mal formé retourne 400 sans modifier la base 7ms
+     × TC-08 — Erreur interne simulée retourne 500 sur GET et DELETE 8ms
+     ✓ TC-09 — IDs mal formés retournent 400 sur PUT et DELETE 9ms
+POST /api/tasks 500 13.089 ms - 25
+PUT /api/tasks/6b2547cd1a95a03683380768 500 4.989 ms - 25
+POST /api/tasks 500 1.926 ms - 25
+stderr | tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+JSON mal formé avec 400 sans modification de la base
+[BUG-ERROR] Expected double-quoted property name in JSON at position 13 (line 1 column 14)
+ ❯ tests/security/tasks.security.test.js (4 tests | 4 failed) 126ms
+   ❯ Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) (4)
+     × rejette un opérateur NoSQL dans title sur POST (400) sans modifier la base 52ms
+     × rejette un opérateur NoSQL sur PUT (400) sans modifier la tâche existante 18ms
+     × empêche la falsification de createdAt et updatedAt sur POST et PUT 8ms
+     × rejette un JSON mal formé avec 400 sans modification de la base 7ms
+ ❯ tests/unit/validation.test.js (24 tests | 24 failed) 15ms
+   ❯ Tests unitaires — validateTaskPayload (CR-2 / Contrat API) (24)
+     ❯ TC-01 — Payloads valides (6)
+       × accepte une tâche complète valide (priorité medium) 7ms
+       × accepte la priorité valide "low" 1ms
+       × accepte la priorité valide "medium" 0ms
+       × accepte la priorité valide "high" 0ms
+       × accepte une tâche sans propriété description (facultative) 0ms
+       × accepte un titre entouré d’espaces s’il contient au moins un caractère utile 0ms
+     ❯ TC-02 — Payloads invalides et limites (18)
+       × rejette un titre vide 0ms
+       × rejette un titre uniquement espaces 0ms
+       × rejette un titre manquant 0ms
+       × rejette un titre non-chaîne (nombre) 0ms
+       × rejette un titre non-chaîne (objet) 0ms
+       × rejette une priorité absente 0ms
+       × rejette une priorité hors liste ("urgent") 0ms
+       × rejette une priorité vide 0ms
+       × rejette une priorité numérique (1) 0ms
+       × rejette une priorité null 0ms
+       × rejette une description numérique 0ms
+       × rejette une description objet 0ms
+       × rejette une description null 0ms
+       × rejette un payload global non-objet (null) 0ms
+       × rejette un payload global non-objet (undefined) 0ms
+       × rejette un payload global non-objet (texte) 0ms
+       × rejette un payload global non-objet (undefined) 0ms
+       × rejette un payload global non-objet (123) 0ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-03 — POST 
+valide crée la tâche (201) et GET la retourne (200)
+AssertionError: expected 500 to be 201 // Object.is equality
+- Expected
++ Received
+- 201
++ 500
+ ❯ tests/integration/tasks.api.test.js:33:28
+     31|       .send({ title: 'Tâche A', priority: 'medium', description: 'Test…
+     32|
+     33|     expect(resPost.status).toBe(201);
+       |                            ^
+     34|     expect(resPost.body).toMatchObject({
+     35|       title: 'Tâche A',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-04 — POST avec 
+titre vide retourne 400 et ne modifie pas la base
+AssertionError: expected 500 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 500
+ ❯ tests/integration/tasks.api.test.js:52:24
+     50|       .send({ title: '', priority: 'medium' });
+     51|
+     52|     expect(res.status).toBe(400);
+       |                        ^
+     53|     expect(typeof res.body.error).toBe('string');
+     54|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-05 — PUT garde 
+createdAt, met à jour updatedAt et vide description si absente
+AssertionError: expected 500 to be 200 // Object.is equality
+- Expected
++ Received
+- 200
++ 500
+ ❯ tests/integration/tasks.api.test.js:73:24
+     71|       .send({ title: 'Tâche A2', priority: 'high' });
+     72|
+     73|     expect(res.status).toBe(200);
+       |                        ^
+     74|     expect(res.body.title).toBe('Tâche A2');
+     75|     expect(res.body.priority).toBe('high');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-06 — DELETE 
+supprime une tâche (204) et ID inconnu retourne 404 sur PUT/DELETE
+AssertionError: expected 500 to be 404 // Object.is equality
+- Expected
++ Received
+- 404
++ 500
+ ❯ tests/integration/tasks.api.test.js:101:30
+     99|       .put(`/api/tasks/${unknownId}`)
+    100|       .send({ title: 'Inconnue', priority: 'low' });
+    101|     expect(resPut404.status).toBe(404);
+       |                              ^
+    102|     expect(typeof resPut404.body.error).toBe('string');
+    103|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-07 — JSON mal 
+formé retourne 400 sans modifier la base
+AssertionError: expected 200 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 200
+ ❯ tests/integration/tasks.api.test.js:115:24
+    113|       .send('{"title":"bad"');
+    114|
+    115|     expect(res.status).toBe(400);
+       |                        ^
+    116|     expect(typeof res.body.error).toBe('string');
+    117|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+ FAIL  tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-08 — Erreur 
+interne simulée retourne 500 sur GET et DELETE
+AssertionError: expected 200 to be 500 // Object.is equality
+- Expected
++ Received
+- 500
++ 200
+ ❯ tests/integration/tasks.api.test.js:123:27
+    121|     vi.spyOn(taskService, 'listTasks').mockRejectedValueOnce(new Error…
+    122|     const resGet = await request(app).get('/api/tasks');
+    123|     expect(resGet.status).toBe(500);
+       |                           ^
+    124|     expect(typeof resGet.body.error).toBe('string');
+    125|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+opérateur NoSQL dans title sur POST (400) sans modifier la base
+AssertionError: expected 500 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 500
+ ❯ tests/security/tasks.security.test.js:32:24
+     30|       .send({ title: { $ne: '' }, priority: 'high' });
+     31|
+     32|     expect(res.status).toBe(400);
+       |                        ^
+     33|     expect(typeof res.body.error).toBe('string');
+     34|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+opérateur NoSQL sur PUT (400) sans modifier la tâche existante
+AssertionError: expected 500 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 500
+ ❯ tests/security/tasks.security.test.js:52:24
+     50|       .send({ title: { $gt: '' }, priority: 'high' });
+     51|
+     52|     expect(res.status).toBe(400);
+       |                        ^
+     53|     expect(typeof res.body.error).toBe('string');
+     54|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > empêche la 
+falsification de createdAt et updatedAt sur POST et PUT
+AssertionError: expected 500 to be 201 // Object.is equality
+- Expected
++ Received
+- 201
++ 500
+ ❯ tests/security/tasks.security.test.js:71:28
+     69|       });
+     70|
+     71|     expect(resPost.status).toBe(201);
+       |                            ^
+     72|     expect(new Date(resPost.body.createdAt).toISOString()).not.toBe(fa…
+     73|     expect(new Date(resPost.body.updatedAt).toISOString()).not.toBe(fa…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+JSON mal formé avec 400 sans modification de la base
+AssertionError: expected 200 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 200
+ ❯ tests/security/tasks.security.test.js:97:24
+     95|       .send('{"title":"x",');
+     96|
+     97|     expect(res.status).toBe(400);
+       |                        ^
+     98|     expect(typeof res.body.error).toBe('string');
+     99|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte une tâche complète valide (priorité medium)
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:13:22
+     11|       });
+     12|
+     13|       expect(result).toMatchObject({ ok: true });
+       |                      ^
+     14|     });
+     15|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte la priorité valide "low"
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte la priorité valide "medium"
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte la priorité valide "high"
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:25:24
+     23|         });
+     24|
+     25|         expect(result).toMatchObject({ ok: true });
+       |                        ^
+     26|       }
+     27|     );
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte une tâche sans propriété description (facultative)
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:35:22
+     33|       });
+     34|
+     35|       expect(result).toMatchObject({ ok: true });
+       |                      ^
+     36|     });
+     37|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte un titre entouré d’espaces s’il contient au moins un caractère utile
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:44:22
+     42|       });
+     43|
+     44|       expect(result).toMatchObject({ ok: true });
+       |                      ^
+     45|     });
+     46|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre vide
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre uniquement espaces
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre manquant
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre non-chaîne (nombre)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre non-chaîne (objet)
+AssertionError: expected true to match object { ok: false }
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:58:22
+     56|       const result = validateTaskPayload(payload);
+     57|
+     58|       expect(result).toMatchObject({ ok: false });
+       |                      ^
+     59|       expect(typeof result.error).toBe('string');
+     60|       expect(result.error.length).toBeGreaterThan(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité absente
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité hors liste ("urgent")
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité vide
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité numérique (1)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité null
+AssertionError: expected true to match object { ok: false }
+
+ Test Files  3 failed (3)
+      Tests  34 failed | 1 passed (35)
+   Start at  15:48:43
+   Duration  1.77s (setup 51%, tests 24%, import 19%, worker 4%, transform 2%)
+
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:72:22
+     70|       const result = validateTaskPayload(payload);
+     71|
+     72|       expect(result).toMatchObject({ ok: false });
+       |                      ^
+     73|       expect(typeof result.error).toBe('string');
+     74|       expect(result.error.length).toBeGreaterThan(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une description numérique
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une description objet
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une description null
+AssertionError: expected true to match object { ok: false }
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:84:22
+     82|       const result = validateTaskPayload(payload);
+     83|
+     84|       expect(result).toMatchObject({ ok: false });
+       |                      ^
+     85|       expect(typeof result.error).toBe('string');
+     86|     });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (null)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (undefined)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (texte)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (undefined)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (123)
+AssertionError: expected true to match object { ok: false }
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:93:24
+     91|         const result = validateTaskPayload(payload);
+     92|
+     93|         expect(result).toMatchObject({ ok: false });
+       |                        ^
+     94|         expect(typeof result.error).toBe('string');
+     95|       }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯

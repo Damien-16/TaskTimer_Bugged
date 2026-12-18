@@ -1,0 +1,221 @@
+Command exited with code 0.
+
+Command output:
+
+> tasktimer-backend@0.1.0 test:unit
+> vitest run tests/unit
+
+
+ RUN  v5.1.2 C:/Users/pv77ngi/Desktop/TaskTimer_Bugged/backend
+
+ ❯ tests/unit/validation.test.js (24 tests | 24 failed) 14ms
+   ❯ Tests unitaires — validateTaskPayload (CR-2 / Contrat API) (24)
+     ❯ TC-01 — Payloads valides (6)
+       × accepte une tâche complète valide (priorité medium) 7ms
+       × accepte la priorité valide "low" 1ms
+       × accepte la priorité valide "medium" 0ms
+       × accepte la priorité valide "high" 0ms
+       × accepte une tâche sans propriété description (facultative) 0ms
+       × accepte un titre entouré d’espaces s’il contient au moins un caractère utile 0ms
+     ❯ TC-02 — Payloads invalides et limites (18)
+       × rejette un titre vide 0ms
+       × rejette un titre uniquement espaces 0ms
+       × rejette un titre manquant 0ms
+       × rejette un titre non-chaîne (nombre) 0ms
+       × rejette un titre non-chaîne (objet) 0ms
+       × rejette une priorité absente 0ms
+       × rejette une priorité hors liste ("urgent") 0ms
+       × rejette une priorité vide 0ms
+       × rejette une priorité numérique (1) 0ms
+       × rejette une priorité null 0ms
+       × rejette une description numérique 0ms
+       × rejette une description objet 0ms
+       × rejette une description null 0ms
+       × rejette un payload global non-objet (null) 0ms
+       × rejette un payload global non-objet (undefined) 0ms
+       × rejette un payload global non-objet (texte) 0ms
+       × rejette un payload global non-objet (undefined) 0ms
+       × rejette un payload global non-objet (123) 0ms
+npm.cmd : 
+Au caractère Ligne:1 : 178
++ ... Desktop\TaskTimer_Bugged\backend"; npm.cmd run test:unit 2>&1 | Tee-O ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte une tâche complète valide (priorité medium)
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:13:22
+     11|       });
+     12|
+     13|       expect(result).toMatchObject({ ok: true });
+       |                      ^
+     14|     });
+     15|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte la priorité valide "low"
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte la priorité valide "medium"
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte la priorité valide "high"
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:25:24
+     23|         });
+     24|
+     25|         expect(result).toMatchObject({ ok: true });
+       |                        ^
+     26|       }
+     27|     );
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte une tâche sans propriété description (facultative)
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:35:22
+     33|       });
+     34|
+     35|       expect(result).toMatchObject({ ok: true });
+       |                      ^
+     36|     });
+     37|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-01 — Payloads 
+valides > accepte un titre entouré d’espaces s’il contient au moins un caractère utile
+AssertionError: expected true to match object { ok: true }
+- Expected:
+{
+  "ok": true,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:44:22
+     42|       });
+     43|
+     44|       expect(result).toMatchObject({ ok: true });
+       |                      ^
+     45|     });
+     46|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre vide
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre uniquement espaces
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre manquant
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre non-chaîne (nombre)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un titre non-chaîne (objet)
+AssertionError: expected true to match object { ok: false }
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:58:22
+     56|       const result = validateTaskPayload(payload);
+     57|
+     58|       expect(result).toMatchObject({ ok: false });
+       |                      ^
+     59|       expect(typeof result.error).toBe('string');
+     60|       expect(result.error.length).toBeGreaterThan(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité absente
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité hors liste ("urgent")
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité vide
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité numérique (1)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une priorité null
+AssertionError: expected true to match object { ok: false }
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:72:22
+     70|       const result = validateTaskPayload(payload);
+     71|
+     72|       expect(result).toMatchObject({ ok: false });
+       |                      ^
+     73|       expect(typeof result.error).toBe('string');
+     74|       expect(result.error.length).toBeGreaterThan(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une description numérique
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une description objet
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette une description null
+AssertionError: expected true to match object { ok: false }
+- Expected:
+
+ Test Files  1 failed (1)
+      Tests  24 failed (24)
+   Start at  10:22:15
+   Duration  459ms (setup 74%, transform 12%, import 8%, tests 4%, worker 1%)
+
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:84:22
+     82|       const result = validateTaskPayload(payload);
+     83|
+     84|       expect(result).toMatchObject({ ok: false });
+       |                      ^
+     85|       expect(typeof result.error).toBe('string');
+     86|     });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (null)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (undefined)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (texte)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (undefined)
+ FAIL  tests/unit/validation.test.js > Tests unitaires — validateTaskPayload (CR-2 / Contrat API) > TC-02 — Payloads 
+invalides et limites > rejette un payload global non-objet (123)
+AssertionError: expected true to match object { ok: false }
+- Expected:
+{
+  "ok": false,
+}
++ Received:
+true
+ ❯ tests/unit/validation.test.js:93:24
+     91|         const result = validateTaskPayload(payload);
+     92|
+     93|         expect(result).toMatchObject({ ok: false });
+       |                        ^
+     94|         expect(typeof result.error).toBe('string');
+     95|       }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+EXIT_CODE=1

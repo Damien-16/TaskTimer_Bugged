@@ -1,0 +1,94 @@
+MONGO READY: { ok: 1 }
+
+> tasktimer-backend@0.1.0 test:security
+> vitest run tests/security
+
+
+ RUN  v5.1.2 C:/Users/pv77ngi/Desktop/TaskTimer_Bugged/backend
+
+POST /api/tasks 500 10.009 ms - 25
+PUT /api/tasks/6b2532a75c0cffae66f41639 500 3.876 ms - 25
+POST /api/tasks 500 1.717 ms - 25
+npm.cmd : stderr | tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > 
+rejette un JSON mal formé avec 400 sans modification de la base
+Au caractère Ligne:1 : 525
++ ... top\TaskTimer_Bugged\backend"; npm.cmd run test:security 2>&1 | Tee-O ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr...tion de la base:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[BUG-ERROR] Expected double-quoted property name in JSON at position 13 (line 1 column 14)
+ ❯ tests/security/tasks.security.test.js (4 tests | 4 failed) 99ms
+   ❯ Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) (4)
+     × rejette un opérateur NoSQL dans title sur POST (400) sans modifier la base 41ms
+     × rejette un opérateur NoSQL sur PUT (400) sans modifier la tâche existante 14ms
+     × empêche la falsification de createdAt et updatedAt sur POST et PUT 7ms
+     × rejette un JSON mal formé avec 400 sans modification de la base 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+opérateur NoSQL dans title sur POST (400) sans modifier la base
+AssertionError: expected 500 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 500
+ ❯ tests/security/tasks.security.test.js:32:24
+     30|       .send({ title: { $ne: '' }, priority: 'high' });
+     31|
+     32|     expect(res.status).toBe(400);
+       |                        ^
+     33|     expect(typeof res.body.error).toBe('string');
+     34|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+opérateur NoSQL sur PUT (400) sans modifier la tâche existante
+AssertionError: expected 500 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 500
+ ❯ tests/security/tasks.security.test.js:52:24
+     50|       .send({ title: { $gt: '' }, priority: 'high' });
+     51|
+     52|     expect(res.status).toBe(400);
+       |                        ^
+     53|     expect(typeof res.body.error).toBe('string');
+     54|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > empêche la 
+falsification de createdAt et updatedAt sur POST et PUT
+AssertionError: expected 500 to be 201 // Object.is equality
+- Expected
++ Received
+- 201
++ 500
+ ❯ tests/security/tasks.security.test.js:71:28
+     69|       });
+     70|
+     71|     expect(resPost.status).toBe(201);
+       |                            ^
+     72|     expect(new Date(resPost.body.createdAt).toISOString()).not.toBe(fa…
+     73|     expect(new Date(resPost.body.updatedAt).toISOString()).not.toBe(fa…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  tests/security/tasks.security.test.js > Tests de sécurité API — /api/tasks (TC-13 / SEC1–SEC2) > rejette un 
+JSON mal formé avec 400 sans modification de la base
+AssertionError: expected 200 to be 400 // Object.is equality
+- Expected
++ Received
+- 400
++ 200
+ ❯ tests/security/tasks.security.test.js:97:24
+     95|       .send('{"title":"x",');
+     96|
+     97|     expect(res.status).toBe(400);
+       |                        ^
+     98|     expect(typeof res.body.error).toBe('string');
+     99|     expect(await countTestTasks()).toBe(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  14:18:31
+   Duration  579ms (setup 41%, import 28%, tests 22%, transform 8%, worker 1%)
+
+EXIT_CODE=1

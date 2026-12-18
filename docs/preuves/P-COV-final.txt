@@ -1,0 +1,44 @@
+"; npm.cmd run test:coverage 2>&1 | Tee-O ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr...r GET et DELETE:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[ERROR] DB down
+GET /api/tasks 500 0.701 ms - 37
+DELETE /api/tasks/6b254812b87f1a7c3d0f25d0 500 0.352 ms - 37
+stderr | tests/integration/tasks.api.test.js > Tests d’intégration API — /api/tasks (TC-03 à TC-09) > TC-08 — Erreur 
+interne simulée retourne 500 sur GET et DELETE
+[ERROR] DB down
+PUT /api/tasks/0 400 0.115 ms - 42
+DELETE /api/tasks/abc 400 0.111 ms - 42
+ ✓ tests/integration/tasks.api.test.js (7 tests) 155ms
+POST /api/tasks 400 1.507 ms - 62
+PUT /api/tasks/6b254812628443be8a5e273f 400 0.644 ms - 62
+POST /api/tasks 201 10.265 ms - 177
+PUT /api/tasks/6b254812628443be8a5e2740 200 9.807 ms - 190
+ ✓ tests/security/tasks.security.test.js (4 tests) 132ms
+ ✓ tests/unit/validation.test.js (24 tests) 6ms
+
+ Test Files  3 passed (3)
+      Tests  35 passed (35)
+   Start at  15:49:53
+   Duration  1.69s (setup 50%, tests 24%, import 19%, worker 4%, transform 2%)
+
+ % Coverage report from v8
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   74.69 |    84.09 |    62.5 |    77.5 |                   
+ src             |     100 |       80 |     100 |     100 |                   
+  server.js      |     100 |       80 |     100 |     100 | 16                
+ src/db          |       0 |        0 |       0 |       0 |                   
+  mongo.js       |       0 |        0 |       0 |       0 | 3-10              
+ src/models      |     100 |      100 |     100 |     100 |                   
+  task.js        |     100 |      100 |     100 |     100 |                   
+ src/routes      |   77.27 |       75 |      80 |   77.27 |                   
+  tasks.js       |   77.27 |       75 |      80 |   77.27 | 18-28,41,60       
+ src/services    |   85.71 |      100 |      80 |   85.71 |                   
+  taskService.js |   85.71 |      100 |      80 |   85.71 | 8                 
+ src/utils       |     100 |      100 |     100 |     100 |                   
+  validation.js  |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------
