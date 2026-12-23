@@ -2,7 +2,7 @@
 
 Damien Chabal · CID3B
 
-25.11.2026 – 18.12.2026
+25.11.2026 – 23.12.2026
 
 Dimitrios Lymberis
 
@@ -55,7 +55,7 @@ Essais réalisés le `09.12.2026` sur `tasktimer_test` (`:3000` et `:5173`). Sel
 | **B-04a** · CR-4 | `POST /api/tasks` avec JSON mal formé `{"title":"bad"` | `400` avec `error`, base inchangée | `200` `{"error":"Something went wrong"}` | Élevée (erreur masquée) / haute (contrat HTTP) | [P-API-01][p-api-01] |
 | **B-04b** · CR-4 | Panne DB simulée sur `GET` et `DELETE` | `500` avec `error` | `GET` → `200 { error }`, `DELETE` → `204` vide | Élevée (panne masquée) / haute (fiabilité API) | [P-API-01][p-api-01] |
 | **B-04c** · CR-1 | `PUT` et `DELETE` sur ID inexistant `507f191e810c197299999999` | `404` sur les deux | `PUT` → `200 null`, `DELETE` → `204` vide | Élevée (faux succès) / haute (contrat §4) | [P-API-01][p-api-01] |
-| **B-05** · CR-1, CR-4 | Créer une tâche (vide puis `"Tâche UI test"`) dans l’UI, puis recharger | Validation UI ou erreur visible, saisie gardée | `POST` → `500`, aucune erreur, ajout optimiste et saisie vidée, perdu au reload | Élevée (création UI trompeuse) / haute (perte saisie) | [P-B05][p-b05-2] · [P-UI-01][p-ui-01] |
+| **B-05** · CR-1, CR-4 | Ouvrir l’UI puis créer une tâche (vide puis `"Tâche UI test"`), puis recharger | Liste chargée au démarrage ; validation UI ou erreur visible, saisie gardée | Liste vide au démarrage sans clic ; `POST` → `500`, aucune erreur, ajout optimiste et saisie vidée, perdu au reload | Élevée (création UI trompeuse) / haute (perte saisie) | [P-B05][p-b05-2] · [P-UI-01][p-ui-01] |
 | **B-06** · CR-1, CR-4 | Modifier `"Tache seedee DB"` (`Edit` → `Save`), puis recharger | `PUT` sur l’ID MongoDB et sauvegarde DB | Envoie `PUT .../0` (`400`), affiche modifié, titre inchangé en base au reload | Élevée (édition UI HS) / haute (CRUD cassé) | [P-B06][p-b06-2] · [P-UI-01][p-ui-01] |
 | **B-07** · CR-1 | Cliquer `Delete` sur `"Tache seedee DB"`, puis recharger | `DELETE` sur l’ID (`204`) et suppression DB | Envoie `GET` (`200`), masque la ligne, réapparaît intacte au reload | Élevée (suppression UI HS) / haute (CRUD cassé) | [P-B07][p-b07-1] · [P-UI-01][p-ui-01] |
 | **B-08** · CR-3, CR-6 | Comparer l’interface à l’Annexe A (libellés, couleurs, police, `#errors`) | Français, `+ Ajouter une tâche` bleu (`#007BFF`/`#0056b3`), Arial/Roboto `14px`, `#errors` `#c1121f`/`#ffeef0` | Anglais (`Create task`, `Edit`, `Delete`, `[medium]`), vert `#2ecc71`, Times New Roman `12px`, `#errors` `#333` | Moyenne (hors charte) / moyenne | [P-ENV-04][p-env-04] |
@@ -103,14 +103,15 @@ Tous les tests utilisent `tasktimer_test` (`backend/.env.test`), protégée par 
 | **TC-03** · CR-1 · B-02 | API | `POST /api/tasks` (`priority: "medium"`) puis `GET /api/tasks` | `201` + persisté, `GET` `200` (`1` tâche) | Échec | Réussi |
 | **TC-04** · CR-2 · B-01 | API | `POST /api/tasks` avec titre vide | `400` + `{ error }`, `0` tâche en base | Échec | Réussi |
 | **TC-05** · CR-5 · B-03 | API | `PUT /api/tasks/:id` sans `description` | `200`, `createdAt` inchangé, `updatedAt` mis à jour, `description: ""` | Échec | Réussi |
-| **TC-06** · CR-1 · B-04c | API | `DELETE` existante, puis `PUT`/`DELETE` sur ID inconnu | `204` (`0` en base), puis `404` + `{ error }` | Échec | Réussi |
+| **TC-06** · CR-1 · B-04c | API | `DELETE` existante, puis `PUT` (`{"title":"Inconnue","priority":"low"}`) et `DELETE` sur ID inconnu | `204` (`0` en base), puis `404` + `{ error }` | Échec | Réussi |
 | **TC-07** · Contrat · B-04a | API | `POST /api/tasks` avec JSON mal formé | `400` + `{ error }`, `0` tâche en base | Échec | Réussi |
-| **TC-08** · Contrat · B-04b | API | Panne DB simulée sur `GET` et `DELETE` | `500` + `{ error }` sur les deux | Échec | Réussi |
+| **TC-08** · Contrat · B-04b | API | Panne DB simulée (`vi.spyOn` `DB down`) sur `GET` et `DELETE` (ObjectId valide) | `500` + `{ error }` sur les deux, base inchangée | Échec | Réussi |
 | **TC-09** · Contrat · B-06 | API | `PUT /api/tasks/0` et `DELETE /api/tasks/abc` | `400` + `{ error }`, base inchangée | Réussi | Réussi |
 | **TC-10** · CR-1, CR-3 · B-05..07 | E2E | Créer, modifier et supprimer avec rechargement à chaque étape | Tout persiste après reload, priorité `Moyenne` | Échec | Réussi |
-| **TC-11** · CR-2, CR-4 · B-05 | E2E | Soumission vide, puis soumission valide avec API en `500` | `Erreur :` visible, liste intacte, saisie gardée | Échec | Réussi |
-| **TC-12** · CR-3, CR-6 · B-08 | E2E | Bouton `+ Ajouter une tâche`, police, libellés et `#errors` | `#007BFF`/`#0056b3`, Arial/Roboto `14px`, `#c1121f`/`#ffeef0` | Échec | Réussi |
-| **TC-13** · Sécurité · B-01, B-03 | Sécurité | Opérateurs NoSQL (`$ne`, `$gt`), dates forcées, JSON cassé | Rejet `400`, dates serveur protégées, `0` modif DB | Échec | Réussi |
+| **TC-11** · CR-2, CR-4 · B-05 | E2E | Soumission vide, puis soumission valide avec réponse HTTP `500` simulée | `Erreur :` visible, liste intacte, saisie gardée | Échec | Réussi |
+| **TC-12** · CR-3, CR-6 · B-08 | E2E | Bouton `+ Ajouter une tâche`, police, libellés et `#errors` (coupure réseau simulée) | `#007BFF`/`#0056b3`, Arial/Roboto `14px`, `#c1121f`/`#ffeef0` | Échec | Réussi |
+| **TC-13a** · Sécurité · B-01, B-04a | Sécurité | `POST` (`{"$ne":""}`), `PUT` (`{"$gt":""}` sur tâche existante) et JSON cassé | Rejet `400` + `{ error }`, `0` modification en base | Échec | Réussi |
+| **TC-13b** · Sécurité · B-03 | Sécurité | `POST` et `PUT` valides sur tâche existante avec `createdAt`/`updatedAt` forcés (`2000-01-01`) | `201`/`200`, dates client ignorées, `createdAt` inchangé en base | Échec | Réussi |
 | **TC-14** · Perf · R-08 | Perf | `Autocannon` : 200 req `GET /api/tasks` (100 tâches, 10 connexions) | `0 %` erreur, `p50 < 50 ms`, `p95 < 150 ms` | Conforme | Conforme |
 
 ## 6. Implémentation et exécution des tests
@@ -149,7 +150,7 @@ npm run test:e2e
 
 ### 6.3 Performance et sécurité
 
-- **Performance (`PER1`, `PER2`) :** protocole exécuté sur `tasktimer_test` pré-remplie avec `100` tâches déterministes, `200` requêtes `GET /api/tasks` et `10` connexions concurrentes. Les seuils ont été fixés *avant* exécution (`0 %` d’erreur, `p50 < 50 ms`, `p95 < 150 ms`). Mesures obtenues : `0` erreur (`200/200` HTTP `200`), débit `200 req/s`, latence moyenne `15.37 ms` (initiale) puis `17.5 ms` (après ajout du tri `sort({ createdAt: -1 })`), `p50 = 15 ms` et `p97.5 = 50 ms` — largement sous les seuils. **Limites :** mesure locale sur `127.0.0.1` sans latence réseau réelle ni écritures concurrentes.
+- **Performance (`PER1`, `PER2`) :** protocole exécuté sur `tasktimer_test` pré-remplie avec `100` tâches déterministes, `200` requêtes `GET /api/tasks` et `10` connexions concurrentes. Les seuils ont été fixés *avant* exécution (`0 %` d’erreur, `p50 < 50 ms`, `p95 < 150 ms`), car en local sur `127.0.0.1` pour 100 petits documents en RAM sans latence réseau, dépasser 50/150 ms révélerait un ralentissement anormal de requête ou de pool de connexions. Mesures obtenues : `0` erreur (`200/200` HTTP `200`), débit `200 req/s`, latence moyenne `15.37 ms` (initiale) puis `17.5 ms` (après ajout du tri `sort({ createdAt: -1 })`), `p50 = 15 ms` et `p97.5 = 50 ms` — largement sous les seuils. **Limites :** mesure locale sur `127.0.0.1` sans latence réseau réelle ni écritures concurrentes.
 - **Sécurité (`SEC1`, `SEC2`) :** les 4 tests vérifient qu’un opérateur NoSQL (`{"$ne":""}` en `POST`, `{"$gt":""}` en `PUT`) et un JSON mal formé sont rejetés en `400` sans modifier la base, et que des dates `createdAt`/`updatedAt` falsifiées (`2000-01-01`) ne sont jamais acceptées par le serveur. Après correction, `4 / 4` réussissent avec `0` modification non autorisée en base ([P-SEC-02][p-sec-02]).
 
 ## 7. Résultats et analyse
@@ -161,30 +162,30 @@ npm run test:e2e
 
 | Exigence | Risque | Anomalie | Cas de test | Initial | Correction | Après correction |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| CR-2 | R-02 | **B-01** | TC-01, TC-02, TC-04, TC-13 | Échec ([P-UNIT-01][p-unit-01], [P-INTEG-01][p-integ-01]) | Validation stricte dans `validation.js` + `tasks.js` | Réussi ([P-UNIT-02][p-unit-02], [P-INTEG-02][p-integ-02]) |
+| CR-2 | R-02 | **B-01** | TC-01, TC-02, TC-04, TC-13a | Échec ([P-UNIT-01][p-unit-01], [P-INTEG-01][p-integ-01]) | Validation stricte dans `validation.js` + `tasks.js` | Réussi ([P-UNIT-02][p-unit-02], [P-INTEG-02][p-integ-02]) |
 | CR-1 | R-01 | **B-02** | TC-03 | Échec ([P-INTEG-01][p-integ-01]) | `priority: String` (`enum`) dans `models/task.js` | Réussi ([P-INTEG-02][p-integ-02]) |
-| CR-5 | R-05 | **B-03** | TC-05, TC-13 | Échec ([P-INTEG-01][p-integ-01]) | `timestamps: true` + `$set` sans `createdAt` dans `taskService.js` | Réussi ([P-INTEG-02][p-integ-02]) |
-| CR-4 / API | R-04 | **B-04a** | TC-07, TC-13 | Échec ([P-INTEG-01][p-integ-01]) | Renvoi `400` sur `SyntaxError` JSON dans `server.js` | Réussi ([P-INTEG-02][p-integ-02]) |
+| CR-5 | R-05 | **B-03** | TC-05, TC-13b | Échec ([P-INTEG-01][p-integ-01]) | `timestamps: true` + `$set` sans `createdAt` dans `taskService.js` | Réussi ([P-INTEG-02][p-integ-02]) |
+| CR-4 / API | R-04 | **B-04a** | TC-07, TC-13a | Échec ([P-INTEG-01][p-integ-01]) | Renvoi `400` sur `SyntaxError` JSON dans `server.js` | Réussi ([P-INTEG-02][p-integ-02]) |
 | CR-4 / API | R-04 | **B-04b** | TC-08 | Échec ([P-INTEG-01][p-integ-01]) | Renvoi `500` dans `server.js` + `next(e)` sur `DELETE` | Réussi ([P-INTEG-02][p-integ-02]) |
 | CR-1 / API | R-04 | **B-04c** | TC-06 | Échec ([P-INTEG-01][p-integ-01]) | Retour `404` si document absent dans `tasks.js` | Réussi ([P-INTEG-02][p-integ-02]) |
-| CR-1, CR-4 | R-03, R-06 | **B-05** | TC-10, TC-11 | Échec ([P-E2E-01][p-e2e-01]) | Validation UI, contrôle `res.ok`, `#errors`, plus d’ajout optimiste (`App.vue`) | Réussi ([P-E2E-02][p-e2e-02]) |
+| CR-1, CR-4 | R-03, R-06 | **B-05** | TC-10, TC-11 | Échec ([P-E2E-01][p-e2e-01]) | `onMounted(loadTasks)`, validation UI, contrôle `res.ok`, `#errors`, plus d’ajout optimiste (`App.vue`) | Réussi ([P-E2E-02][p-e2e-02]) |
 | CR-1, CR-4 | R-03 | **B-06** | TC-09, TC-10 | Échec ([P-E2E-01][p-e2e-01]) | `PUT /api/tasks/${editId}` avec vrai `_id` MongoDB (`App.vue`) | Réussi ([P-E2E-02][p-e2e-02]) |
 | CR-1 | R-03 | **B-07** | TC-10 | Échec ([P-E2E-01][p-e2e-01]) | Requête `DELETE` + retrait après succès (`App.vue`) | Réussi ([P-E2E-02][p-e2e-02]) |
 | CR-3, CR-6 | R-07 | **B-08** | TC-12 | Échec ([P-E2E-01][p-e2e-01]) | Français, charte `#007BFF`/`#0056b3`, Arial `14px`, `#errors` (`App.vue`, `index.html`) | Réussi ([P-E2E-02][p-e2e-02]) |
 
 ## 8. Corrections et vérification
 
-Toutes les anomalies confirmées (`B-01` à `B-08`) ont été corrigées dans l’ordre de priorité (aucune anomalie laissée ouverte) :
+Toutes les anomalies confirmées (`B-01` à `B-08`) ont été corrigées dans l’ordre de priorité dans le commit `d942f72` (aucune anomalie laissée ouverte) :
 
 | ID | Cause identifiée | Correction apportée | Fichiers modifiés | Vérification & statut |
 | :--- | :--- | :--- | :--- | :--- |
-| **B-01** | `validateTaskPayload` retournait toujours `true` et n’était pas contrôlée sur `POST`/`PUT` | Validation complète (`title` non vide, `priority` dans `low/medium/high`, `description` chaîne facultative) renvoyant `{ ok, data/error }` + rejet `400` | `backend/src/utils/validation.js`, `backend/src/routes/tasks.js` | `TC-01`, `TC-02`, `TC-04`, `TC-13` : **Corrigé et vérifié** |
+| **B-01** | `validateTaskPayload` retournait toujours `true` et n’était pas contrôlée sur `POST`/`PUT` | Validation complète (`title` non vide, `priority` dans `low/medium/high`, `description` chaîne facultative) renvoyant `{ ok, data/error }` + rejet `400` | `backend/src/utils/validation.js`, `backend/src/routes/tasks.js` | `TC-01`, `TC-02`, `TC-04`, `TC-13a` : **Corrigé et vérifié** |
 | **B-02** | `priority` typée `Number` dans le schéma Mongoose (`CastError`) | Passage à `{ type: String, enum: ['low','medium','high'], required: true }` | `backend/src/models/task.js` | `TC-03` : **Corrigé et vérifié** |
-| **B-03** | `updateTask` écrasait `createdAt`, ne mettait pas à jour `updatedAt` et gardait l’ancienne `description` | `timestamps: true` + `findByIdAndUpdate` avec `$set: { title, priority, description, updatedAt }` | `backend/src/models/task.js`, `backend/src/services/taskService.js` | `TC-05`, `TC-13` : **Corrigé et vérifié** |
-| **B-04a** | Middleware d’erreur global renvoyait `200` sur JSON mal formé | Détection de `SyntaxError` / `entity.parse.failed` → retour `400 { error }` | `backend/src/server.js` | `TC-07`, `TC-13` : **Corrigé et vérifié** |
+| **B-03** | `updateTask` écrasait `createdAt`, ne mettait pas à jour `updatedAt` et gardait l’ancienne `description` | `timestamps: true` + `findByIdAndUpdate` avec `$set: { title, priority, description, updatedAt }` | `backend/src/models/task.js`, `backend/src/services/taskService.js` | `TC-05`, `TC-13b` : **Corrigé et vérifié** |
+| **B-04a** | Middleware d’erreur global renvoyait `200` sur JSON mal formé | Détection de `SyntaxError` / `entity.parse.failed` → retour `400 { error }` | `backend/src/server.js` | `TC-07`, `TC-13a` : **Corrigé et vérifié** |
 | **B-04b** | Middleware global renvoyait `200` et `DELETE` avalait les erreurs en `204` | Retour `500 { error }` dans `server.js` et propagation `next(e)` sur toutes les routes | `backend/src/server.js`, `backend/src/routes/tasks.js` | `TC-08` : **Corrigé et vérifié** |
 | **B-04c** | Absence de contrôle si `updateTask`/`deleteTask` retournait `null` | Vérification `!updated` / `!deleted` → retour `404 { error }` | `backend/src/routes/tasks.js` | `TC-06` : **Corrigé et vérifié** |
-| **B-05** | Ajout optimiste avec faux `_id`, erreurs avalées, formulaire vidé en cas d’échec | Validation UI, contrôle `res.ok`, affichage `#errors`, saisie gardée si échec, ajout après `201` | `frontend/src/App.vue` | `TC-10`, `TC-11` : **Corrigé et vérifié** |
+| **B-05** | Pas de chargement au démarrage ; ajout optimiste avec faux `_id`, erreurs avalées, formulaire vidé | `onMounted(loadTasks)`, validation UI, contrôle `res.ok`, affichage `#errors`, saisie gardée si échec, ajout après `201` | `frontend/src/App.vue` | `TC-10`, `TC-11` : **Corrigé et vérifié** |
 | **B-06** | `saveEditBuggy` envoyait l’index tableau `idx` au lieu de `_id` | Envoi de `PUT /api/tasks/${editId}` et mise à jour de la liste après `200` | `frontend/src/App.vue` | `TC-10` : **Corrigé et vérifié** |
 | **B-07** | `deleteTaskBuggy` appelait `GET` au lieu de `DELETE` | Appel `DELETE /api/tasks/${id}` et suppression de la liste après `204` | `frontend/src/App.vue` | `TC-10` : **Corrigé et vérifié** |
 | **B-08** | Libellés anglais, boutons verts `#2ecc71`, Times New Roman `12px`, `#errors` `#333` | Libellés français (`+ Ajouter une tâche`, `Faible`/`Moyenne`/`Élevée`), `#007BFF`/`#0056b3`, Arial `14px`, `#errors` `#c1121f`/`#ffeef0`, titre `TaskTimer` | `frontend/src/App.vue`, `frontend/index.html` | `TC-12` : **Corrigé et vérifié** |
@@ -199,7 +200,7 @@ Toutes les anomalies confirmées (`B-01` à `B-08`) ont été corrigées dans l�
 
 ## 10. Annexes et fichiers remis
 
-- **Rapport et concept de test :** `docs/rapport_DC_lite.md` (à exporter en PDF), `docs/TESTING.md`
+- **Rapport et concept de test :** `docs/rapport_DC.md` (à exporter en PDF), `docs/TESTING.md`
 - **Journal de travail et modèles d’environnement :** `docs/JDT_DamienChabal.xlsx`, `backend/.env.example`, `backend/.env.test.example`
 - **Code des tests et config :** `backend/vitest.config.js`, `backend/tests/**`, `frontend/playwright.config.js`, `frontend/e2e/tasks.e2e.spec.js`
 - **Preuves avant/après :** dossiers `docs/images/` et `docs/preuves/` (`P-ENV-01` à `04`, `P-API-01`, `P-UI-01`, `P-UNIT-01/02`, `P-INTEG-01/02`, `P-SEC-01/02`, `P-E2E-01/02`, `P-PERF-01/02`, `P-COV-02`)
